@@ -1,0 +1,1076 @@
+[
+  {
+    "name": "DEALPORT__PREVIEW_COMPANIES",
+    "description": "Run a free ($0.00) read-only market sizing count across 28M+ US private companies and inspect up to 5 sample companies before unlocking paid Records.",
+    "tags": [
+      "companies",
+      "market-sizing",
+      "search",
+      "smb"
+    ],
+    "visibility": "public",
+    "active": true,
+    "protocol": "rest",
+    "protocol_data": {
+      "method": "POST",
+      "path": "/companies/preview",
+      "server_url": "https://app.dealport.com/api/v1"
+    },
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "header": {
+          "type": "object",
+          "description": "HTTP request headers.",
+          "properties": {
+            "Content-Type": {
+              "type": "string",
+              "description": "Content type of the JSON request body.",
+              "default": "application/json"
+            }
+          },
+          "required": [
+            "Content-Type"
+          ],
+          "visible": [],
+          "additionalProperties": false
+        },
+        "body": {
+          "type": "object",
+          "description": "Company market-sizing filters.",
+          "properties": {
+            "q": {
+              "type": "string",
+              "description": "Company name prefix filter."
+            },
+            "state": {
+              "type": "string",
+              "minLength": 2,
+              "maxLength": 2,
+              "description": "Two-letter US state code (e.g. OH, TX, FL)."
+            },
+            "counties": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "County names within the specified state."
+            },
+            "cities": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "City names within the specified state."
+            },
+            "markets": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "state": {
+                    "type": "string",
+                    "description": "Two-letter US state code."
+                  },
+                  "counties": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "description": "Optional county names within that state."
+                  }
+                },
+                "required": [
+                  "state"
+                ],
+                "additionalProperties": false
+              },
+              "description": "Additional state and county market filters."
+            },
+            "domain": {
+              "type": "string",
+              "description": "Company website host or registrable domain."
+            },
+            "naics": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "List of 2-to-6 digit NAICS industry codes (e.g. ['238220', '332710'])."
+            },
+            "min_revenue": {
+              "type": "number",
+              "description": "Minimum annual revenue in USD."
+            },
+            "max_revenue": {
+              "type": "number",
+              "description": "Maximum annual revenue in USD."
+            },
+            "filed_revenue_only": {
+              "type": "boolean",
+              "description": "Restrict to primary filed revenue from CMS cost reports or PPP filings."
+            },
+            "min_employees": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Minimum employee headcount."
+            },
+            "max_employees": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Maximum employee headcount."
+            },
+            "size_unknown": {
+              "type": "boolean",
+              "description": "Include companies without reported size alongside sized matches."
+            },
+            "independent": {
+              "type": "boolean",
+              "description": "Exclude SEC filers, nonprofits, government bodies, membership groups, and HOAs."
+            },
+            "owner_businesses": {
+              "type": "integer",
+              "minimum": 2,
+              "maximum": 25,
+              "description": "Minimum number of businesses associated with the same owner (2 to 25)."
+            },
+            "medicare": {
+              "type": "boolean",
+              "description": "Require Medicare enrollment (CMS certification number)."
+            },
+            "owner_operated": {
+              "type": "boolean",
+              "description": "Require owner-operated status in CMS filings."
+            },
+            "owner_contact": {
+              "type": "boolean",
+              "description": "Require an owner phone or email already on file."
+            },
+            "licensed": {
+              "type": "boolean",
+              "description": "Require an active state health license."
+            },
+            "care_types": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "NPI healthcare organization care types."
+            },
+            "adviser": {
+              "type": "boolean",
+              "description": "Require SEC Form ADV investment adviser registration."
+            },
+            "wealth_adviser": {
+              "type": "boolean",
+              "description": "Require individual wealth adviser profile (no private funds, at least 20 clients)."
+            },
+            "online_store": {
+              "type": "boolean",
+              "description": "Require an indexed online storefront."
+            },
+            "sells": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Online store product categories."
+            },
+            "store_words": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Storefront full-text search terms."
+            },
+            "min_reviews": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Minimum online store review count."
+            },
+            "order": {
+              "type": "string",
+              "enum": [
+                "reviews",
+                "products",
+                "match"
+              ],
+              "description": "Storefront sort order."
+            },
+            "limit": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50,
+              "default": 25,
+              "description": "Page size (1 to 50, default 25)."
+            },
+            "offset": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0,
+              "description": "Pagination offset (default 0)."
+            }
+          },
+          "required": [],
+          "visible": [
+            "q",
+            "state",
+            "counties",
+            "cities",
+            "markets",
+            "domain",
+            "naics",
+            "min_revenue",
+            "max_revenue",
+            "filed_revenue_only",
+            "min_employees",
+            "max_employees",
+            "size_unknown",
+            "independent",
+            "owner_businesses",
+            "medicare",
+            "owner_operated",
+            "owner_contact",
+            "licensed",
+            "care_types",
+            "adviser",
+            "wealth_adviser",
+            "online_store",
+            "sells",
+            "store_words",
+            "min_reviews",
+            "order",
+            "limit",
+            "offset"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "header",
+        "body"
+      ],
+      "visible": [
+        "body"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "DEALPORT__SEARCH_COMPANIES",
+    "description": "Search 28M+ US private company Records across industry, geography, headcount, revenue, and public-filing filters ($0.01 per Record; $0.00 with preview=true or on 30-day workspace repeat).",
+    "tags": [
+      "companies",
+      "search",
+      "smb",
+      "records"
+    ],
+    "visibility": "public",
+    "active": true,
+    "protocol": "rest",
+    "protocol_data": {
+      "method": "GET",
+      "path": "/companies",
+      "server_url": "https://app.dealport.com/api/v1"
+    },
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "object",
+          "description": "Query parameters for company search.",
+          "properties": {
+            "preview": {
+              "type": "boolean",
+              "description": "Set true to run a free ($0.00) market sizing count and 5-company sample instead of unlocking paid Records."
+            },
+            "q": {
+              "type": "string",
+              "description": "Company name prefix filter."
+            },
+            "state": {
+              "type": "string",
+              "minLength": 2,
+              "maxLength": 2,
+              "description": "Two-letter US state code (e.g. OH, TX, FL)."
+            },
+            "counties": {
+              "type": "string",
+              "description": "Comma-separated county names within state."
+            },
+            "cities": {
+              "type": "string",
+              "description": "Comma-separated city names within state."
+            },
+            "markets": {
+              "type": "string",
+              "description": "Additional state and county markets (e.g. IN|MI:Wayne,Oakland)."
+            },
+            "domain": {
+              "type": "string",
+              "description": "Company website host or registrable domain."
+            },
+            "naics": {
+              "type": "string",
+              "description": "Comma-separated 2-to-6 digit NAICS codes (e.g. 238220,332710)."
+            },
+            "min_revenue": {
+              "type": "number",
+              "description": "Minimum annual revenue in USD."
+            },
+            "max_revenue": {
+              "type": "number",
+              "description": "Maximum annual revenue in USD."
+            },
+            "filed_revenue_only": {
+              "type": "boolean",
+              "description": "Restrict to primary filed revenue from CMS cost reports or PPP filings."
+            },
+            "min_employees": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Minimum employee headcount."
+            },
+            "max_employees": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Maximum employee headcount."
+            },
+            "size_unknown": {
+              "type": "boolean",
+              "description": "Include companies without reported size alongside sized matches."
+            },
+            "independent": {
+              "type": "boolean",
+              "description": "Exclude SEC filers, nonprofits, government bodies, membership groups, and HOAs."
+            },
+            "owner_businesses": {
+              "type": "integer",
+              "minimum": 2,
+              "maximum": 25,
+              "description": "Minimum number of businesses associated with the same owner (2 to 25)."
+            },
+            "medicare": {
+              "type": "boolean",
+              "description": "Require Medicare enrollment (CMS certification number)."
+            },
+            "owner_operated": {
+              "type": "boolean",
+              "description": "Require owner-operated status in CMS filings."
+            },
+            "owner_contact": {
+              "type": "boolean",
+              "description": "Require an owner phone or email already on file."
+            },
+            "licensed": {
+              "type": "boolean",
+              "description": "Require an active state health license."
+            },
+            "care_types": {
+              "type": "string",
+              "description": "Comma-separated NPI healthcare organization care types."
+            },
+            "adviser": {
+              "type": "boolean",
+              "description": "Require SEC Form ADV investment adviser registration."
+            },
+            "wealth_adviser": {
+              "type": "boolean",
+              "description": "Require individual wealth adviser profile (no private funds, at least 20 clients)."
+            },
+            "online_store": {
+              "type": "boolean",
+              "description": "Require an indexed online storefront."
+            },
+            "sells": {
+              "type": "string",
+              "description": "Comma-separated online store product categories."
+            },
+            "store_words": {
+              "type": "string",
+              "description": "Storefront full-text search terms."
+            },
+            "min_reviews": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Minimum online store review count."
+            },
+            "order": {
+              "type": "string",
+              "enum": [
+                "reviews",
+                "products",
+                "match"
+              ],
+              "description": "Storefront sort order."
+            },
+            "limit": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50,
+              "default": 25,
+              "description": "Page size (1 to 50, default 25)."
+            },
+            "cursor": {
+              "type": "string",
+              "description": "Pagination offset cursor returned as next_cursor from the prior page."
+            }
+          },
+          "required": [],
+          "visible": [
+            "preview",
+            "q",
+            "state",
+            "counties",
+            "cities",
+            "markets",
+            "domain",
+            "naics",
+            "min_revenue",
+            "max_revenue",
+            "filed_revenue_only",
+            "min_employees",
+            "max_employees",
+            "size_unknown",
+            "independent",
+            "owner_businesses",
+            "medicare",
+            "owner_operated",
+            "owner_contact",
+            "licensed",
+            "care_types",
+            "adviser",
+            "wealth_adviser",
+            "online_store",
+            "sells",
+            "store_words",
+            "min_reviews",
+            "order",
+            "limit",
+            "cursor"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [],
+      "visible": [
+        "query"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "DEALPORT__SEARCH_BUILDINGS",
+    "description": "Search NYC multifamily and mixed-use building Records by borough, residential units, loan maturity, lender category, and property signals ($0.01 per Record; $0.00 on 30-day repeat).",
+    "tags": [
+      "buildings",
+      "real-estate",
+      "nyc",
+      "search"
+    ],
+    "visibility": "public",
+    "active": true,
+    "protocol": "rest",
+    "protocol_data": {
+      "method": "GET",
+      "path": "/buildings",
+      "server_url": "https://app.dealport.com/api/v1"
+    },
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "object",
+          "description": "Query parameters for NYC building search.",
+          "properties": {
+            "borough": {
+              "type": "string",
+              "enum": [
+                "MN",
+                "BK",
+                "QN",
+                "BX",
+                "SI"
+              ],
+              "description": "NYC borough code: MN (Manhattan), BK (Brooklyn), QN (Queens), BX (Bronx), or SI (Staten Island)."
+            },
+            "min_units": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 10,
+              "description": "Minimum residential units (default 10)."
+            },
+            "q": {
+              "type": "string",
+              "description": "Street address or owner-of-record substring match."
+            },
+            "loan_due_by": {
+              "type": "integer",
+              "minimum": 1990,
+              "maximum": 2100,
+              "description": "Estimated mortgage maturity year ceiling (e.g. 2027)."
+            },
+            "loan_holder": {
+              "type": "string",
+              "enum": [
+                "agency",
+                "cmbs",
+                "bank"
+              ],
+              "description": "Current mortgage holder category."
+            },
+            "signal": {
+              "type": "string",
+              "enum": [
+                "rent_stabilized",
+                "dob_penalties",
+                "housing_court",
+                "tax_lien",
+                "ll97",
+                "section8_expiring",
+                "tax_credit_ending",
+                "failing_inspection"
+              ],
+              "description": "Regulatory, distress, or assisted-housing signal filter."
+            },
+            "limit": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50,
+              "default": 25,
+              "description": "Page size (1 to 50, default 25)."
+            },
+            "cursor": {
+              "type": "string",
+              "description": "Pagination offset cursor."
+            }
+          },
+          "required": [
+            "borough"
+          ],
+          "visible": [
+            "borough",
+            "min_units",
+            "q",
+            "loan_due_by",
+            "loan_holder",
+            "signal",
+            "limit",
+            "cursor"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "query"
+      ],
+      "visible": [
+        "query"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "DEALPORT__GET_RECORD",
+    "description": "Open a cited Dealport company Record (by UUID) or NYC building Record (by 10-digit BBL) with primary public-filing facts, principals, identifiers, and sources ($0.01; $0.00 on 30-day repeat).",
+    "tags": [
+      "records",
+      "companies",
+      "buildings",
+      "filings"
+    ],
+    "visibility": "public",
+    "active": true,
+    "protocol": "rest",
+    "protocol_data": {
+      "method": "GET",
+      "path": "/records/{id}",
+      "server_url": "https://app.dealport.com/api/v1"
+    },
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "object",
+          "description": "Path parameters identifying the Record.",
+          "properties": {
+            "id": {
+              "type": "string",
+              "description": "Dealport company UUID or 10-digit NYC BBL."
+            }
+          },
+          "required": [
+            "id"
+          ],
+          "visible": [
+            "id"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "visible": [
+        "path"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "DEALPORT__FIND_OWNER",
+    "description": "Resolve the verified human owner behind a private company, returning direct mobile and phone numbers, work and personal emails, and professional profile ($0.09 per verified hit; $0.00 on miss or 30-day repeat).",
+    "tags": [
+      "owners",
+      "contacts",
+      "companies",
+      "enrichment"
+    ],
+    "visibility": "public",
+    "active": true,
+    "protocol": "rest",
+    "protocol_data": {
+      "method": "POST",
+      "path": "/owners",
+      "server_url": "https://app.dealport.com/api/v1"
+    },
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "header": {
+          "type": "object",
+          "description": "HTTP request headers.",
+          "properties": {
+            "Content-Type": {
+              "type": "string",
+              "description": "Content type of the JSON request body.",
+              "default": "application/json"
+            }
+          },
+          "required": [
+            "Content-Type"
+          ],
+          "visible": [],
+          "additionalProperties": false
+        },
+        "body": {
+          "type": "object",
+          "description": "Company owner lookup parameters.",
+          "properties": {
+            "company_id": {
+              "type": "string",
+              "description": "Dealport company UUID."
+            },
+            "person": {
+              "type": "string",
+              "description": "Optional full name of a specific principal on the company Record."
+            }
+          },
+          "required": [
+            "company_id"
+          ],
+          "visible": [
+            "company_id",
+            "person"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "header",
+        "body"
+      ],
+      "visible": [
+        "body"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "DEALPORT__FIND_CONTACT",
+    "description": "Find verified direct phones, work and personal emails, and professional profile details for a company owner or named principal ($0.09 per verified hit; $0.00 on miss or 30-day repeat).",
+    "tags": [
+      "contacts",
+      "owners",
+      "companies",
+      "enrichment"
+    ],
+    "visibility": "public",
+    "active": true,
+    "protocol": "rest",
+    "protocol_data": {
+      "method": "POST",
+      "path": "/contacts",
+      "server_url": "https://app.dealport.com/api/v1"
+    },
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "header": {
+          "type": "object",
+          "description": "HTTP request headers.",
+          "properties": {
+            "Content-Type": {
+              "type": "string",
+              "description": "Content type of the JSON request body.",
+              "default": "application/json"
+            }
+          },
+          "required": [
+            "Content-Type"
+          ],
+          "visible": [],
+          "additionalProperties": false
+        },
+        "body": {
+          "type": "object",
+          "description": "Company principal contact lookup parameters.",
+          "properties": {
+            "company_id": {
+              "type": "string",
+              "description": "Dealport company UUID."
+            },
+            "person": {
+              "type": "string",
+              "description": "Optional full name of a specific principal on the company Record."
+            }
+          },
+          "required": [
+            "company_id"
+          ],
+          "visible": [
+            "company_id",
+            "person"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "header",
+        "body"
+      ],
+      "visible": [
+        "body"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "DEALPORT__RESEARCH_BUILDING_OWNERS",
+    "description": "Quote ($0.00) or research ($0.05 per distinct owner) the human principals and direct contacts behind 1 to 50 NYC buildings by BBL.",
+    "tags": [
+      "buildings",
+      "owners",
+      "real-estate",
+      "nyc"
+    ],
+    "visibility": "public",
+    "active": true,
+    "protocol": "rest",
+    "protocol_data": {
+      "method": "POST",
+      "path": "/buildings/owners",
+      "server_url": "https://app.dealport.com/api/v1"
+    },
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "header": {
+          "type": "object",
+          "description": "HTTP request headers.",
+          "properties": {
+            "Content-Type": {
+              "type": "string",
+              "description": "Content type of the JSON request body.",
+              "default": "application/json"
+            }
+          },
+          "required": [
+            "Content-Type"
+          ],
+          "visible": [],
+          "additionalProperties": false
+        },
+        "body": {
+          "type": "object",
+          "description": "NYC building owner quote and research parameters.",
+          "properties": {
+            "bbls": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 50,
+              "items": {
+                "type": "string",
+                "pattern": "^[1-5][0-9]{9}$"
+              },
+              "description": "List of 1 to 50 10-digit NYC Borough-Block-Lot (BBL) identifiers."
+            },
+            "project_id": {
+              "type": "string",
+              "description": "Optional Dealport Project UUID to save researched building owners into."
+            },
+            "project_name": {
+              "type": "string",
+              "description": "Optional Dealport Project name to save researched building owners into."
+            },
+            "confirm_max_usd": {
+              "type": "number",
+              "minimum": 0,
+              "description": "Maximum USD spend confirmation. Omit first for a free ($0.00) quote; pass a value at or above total_usd after user confirmation to run research at $0.05 per distinct owner."
+            }
+          },
+          "required": [
+            "bbls"
+          ],
+          "visible": [
+            "bbls",
+            "project_id",
+            "project_name",
+            "confirm_max_usd"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "header",
+        "body"
+      ],
+      "visible": [
+        "body"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "DEALPORT__MATCH_COMPANY_LIST",
+    "description": "Match 1 to 250 external company names or domains against 28M+ US private companies via indexed domain match and fuzzy entity resolution ($0.00; $0.05 per company per month if watch is true).",
+    "tags": [
+      "companies",
+      "matching",
+      "csv",
+      "entity-resolution"
+    ],
+    "visibility": "public",
+    "active": true,
+    "protocol": "rest",
+    "protocol_data": {
+      "method": "POST",
+      "path": "/companies/match",
+      "server_url": "https://app.dealport.com/api/v1"
+    },
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "header": {
+          "type": "object",
+          "description": "HTTP request headers.",
+          "properties": {
+            "Content-Type": {
+              "type": "string",
+              "description": "Content type of the JSON request body.",
+              "default": "application/json"
+            }
+          },
+          "required": [
+            "Content-Type"
+          ],
+          "visible": [],
+          "additionalProperties": false
+        },
+        "body": {
+          "type": "object",
+          "description": "Company list matching input (provide structured items or raw csv text).",
+          "properties": {
+            "items": {
+              "type": "array",
+              "maxItems": 250,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "external_id": {
+                    "type": "string",
+                    "description": "Optional caller row identifier."
+                  },
+                  "name": {
+                    "type": "string",
+                    "description": "Company legal or trade name."
+                  },
+                  "domain": {
+                    "type": "string",
+                    "description": "Company website host or domain."
+                  },
+                  "city": {
+                    "type": "string",
+                    "description": "Company city."
+                  },
+                  "state": {
+                    "type": "string",
+                    "description": "Two-letter US state code."
+                  }
+                },
+                "required": [],
+                "additionalProperties": false
+              },
+              "description": "Structured list of up to 250 companies to match."
+            },
+            "csv": {
+              "type": "string",
+              "description": "Raw CSV text with header row (name/company, website/domain, city, state, id)."
+            },
+            "watch": {
+              "type": "boolean",
+              "default": false,
+              "description": "Set true to add matched companies to weekly Project monitoring ($0.05 per company per month). Defaults to false ($0.00)."
+            },
+            "project_id": {
+              "type": "string",
+              "description": "Optional Dealport Project UUID when watch is true."
+            },
+            "project_name": {
+              "type": "string",
+              "description": "Optional Dealport Project name when watch is true."
+            }
+          },
+          "required": [],
+          "visible": [
+            "items",
+            "csv",
+            "watch",
+            "project_id",
+            "project_name"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "header",
+        "body"
+      ],
+      "visible": [
+        "body"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "DEALPORT__FETCH_COMPANY_PAGES",
+    "description": "Fetch clean company website Markdown by Dealport company UUID or domain ($0.00 when served from the 30-day cache; $0.01 per live company website fetch).",
+    "tags": [
+      "companies",
+      "websites",
+      "markdown",
+      "research"
+    ],
+    "visibility": "public",
+    "active": true,
+    "protocol": "rest",
+    "protocol_data": {
+      "method": "POST",
+      "path": "/pages",
+      "server_url": "https://app.dealport.com/api/v1"
+    },
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "header": {
+          "type": "object",
+          "description": "HTTP request headers.",
+          "properties": {
+            "Content-Type": {
+              "type": "string",
+              "description": "Content type of the JSON request body.",
+              "default": "application/json"
+            }
+          },
+          "required": [
+            "Content-Type"
+          ],
+          "visible": [],
+          "additionalProperties": false
+        },
+        "body": {
+          "type": "object",
+          "description": "Target companies or domains and optional relative page paths.",
+          "properties": {
+            "company_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Dealport company UUIDs to fetch website Markdown for."
+            },
+            "domains": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Company website domains to fetch Markdown for."
+            },
+            "targets": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Mixed list of Dealport company UUIDs or website domains."
+            },
+            "paths": {
+              "type": "array",
+              "maxItems": 5,
+              "items": {
+                "type": "string"
+              },
+              "description": "Optional relative website paths to fetch (up to 5, e.g. ['/', '/about'])."
+            },
+            "force_refresh": {
+              "type": "boolean",
+              "default": false,
+              "description": "Set true to bypass the 30-day cache and run a live website fetch ($0.01 per live fetch)."
+            }
+          },
+          "required": [],
+          "visible": [
+            "company_ids",
+            "domains",
+            "targets",
+            "paths",
+            "force_refresh"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "header",
+        "body"
+      ],
+      "visible": [
+        "body"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "DEALPORT__ACCOUNT_BALANCE",
+    "description": "Read the workspace USD balance, monthly spend caps, granted API key scopes, and per-action USD rate card ($0.00).",
+    "tags": [
+      "account",
+      "balance",
+      "billing",
+      "rates"
+    ],
+    "visibility": "public",
+    "active": true,
+    "protocol": "rest",
+    "protocol_data": {
+      "method": "GET",
+      "path": "/balance",
+      "server_url": "https://app.dealport.com/api/v1"
+    },
+    "parameters": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "visible": [],
+      "additionalProperties": false
+    }
+  }
+]

@@ -1,0 +1,23 @@
+{
+  "name": "DEALPORT",
+  "display_name": "Dealport",
+  "logo": "https://app.dealport.com/icon.svg",
+  "provider": "Dealport",
+  "version": "4.0.0",
+  "description": "Dealport is the SMB knowledge layer for agents and humans: 28M+ US private companies, commercial buildings, and the human principals behind them, backed by primary public-filing citations. Supports free ($0.00) market sizing and CSV list matching, cited company and NYC building Records ($0.01 per Record, $0.00 on 30-day repeat), clean company website Markdown ($0.00 cached, $0.01 live), NYC building owner research ($0.05 per owner), and verified company owner phone, email, and career profile resolution ($0.09 per hit, $0.00 on miss). Pay-as-you-go accounts start with a $5.00 free balance.",
+  "security_schemes": {
+    "api_key": {
+      "location": "header",
+      "name": "Authorization",
+      "prefix": "Bearer"
+    }
+  },
+  "default_security_credentials_by_scheme": {},
+  "categories": [
+    "CRM & Sales",
+    "Data & Analytics",
+    "Research"
+  ],
+  "visibility": "public",
+  "active": true
+}
